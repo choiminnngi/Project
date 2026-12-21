@@ -42,6 +42,7 @@ function syncProjectView() {
   let view = 'home';
   if (hash.startsWith('#apg')) view = 'apg';
   if (hash.startsWith('#du-pass')) view = 'du-pass';
+  if (hash.startsWith('#vestia')) view = 'vestia';
   document.documentElement.dataset.view = view;
   for (const link of document.querySelectorAll('[data-project-link]')) {
     if (link.dataset.projectLink === view) link.setAttribute('aria-current', 'page');
