@@ -9,12 +9,11 @@ APG와 DU PASS 프로젝트, 정보보안 Discord 커뮤니티 Vestia를 소개�
 | 바꿀 내용 | 파일과 찾을 위치 |
 | --- | --- |
 | 첫 화면 문구, 프로젝트 소개, 상세 글 | `index.html`에서 `id="apg"` 또는 `id="du-pass"` 검색 |
-| Vestia 설명과 Discord 초대 링크 | `index.html`에서 `id="vestia"` 검색. 로고와 입장 버튼의 링크를 함께 수정 |
-| Vestia 로고 | `vestia-logo.png` 파일 교체 |
+| Vestia 설명과 Discord 초대 링크 | `index.html`에서 `id="vestia"` 검색. ‘Vestia 입장하기’ 버튼의 링크 수정 |
 | 색상, 글자 크기, 여백, 모바일 화면 | `styles.css`의 맨 위 `:root`와 아래쪽 `@media` 규칙 |
 | APG 예시 결과와 DU PASS 출석 결과 | `demo.js` 맨 위 `domainSamples`, `attendanceSamples` |
 
-GitHub에서 파일을 열고 연필 아이콘으로 수정한 뒤 커밋하면 Pages에 반영됩니다. `index.html`에서 CSS와 JS 파일 뒤의 `?v=11`은 브라우저 캐시를 갱신할 때 숫자를 올리는 용도입니다.
+GitHub에서 파일을 열고 연필 아이콘으로 수정한 뒤 커밋하면 Pages에 반영됩니다. `index.html`에서 CSS와 JS 파일 뒤의 `?v=12`는 브라우저 캐시를 갱신할 때 숫자를 올리는 용도입니다.
 
 ## 체험 데이터
 
