@@ -169,8 +169,8 @@ nav a[aria-current="page"] { background: #e5f7f1; color: #066b59; text-decoratio
 .eyebrow { display: inline-flex; align-items: center; gap: 11px; color: var(--teal); font-size: .72rem; font-weight: 800; letter-spacing: .13em; }
 .eyebrow-line { width: 23px; height: 2px; background: currentColor; }
 
-.hero { min-height: calc(100svh - 76px); color: var(--ink); background: radial-gradient(circle at 85% 12%, #e9faf5 0, transparent 38%), #fff; }
-.hero-inner { min-height: calc(100svh - 76px); padding-block: clamp(56px,8vh,100px); grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(48px,7vw,100px); }
+.hero { min-height: calc(100svh - 77px); color: var(--ink); background: radial-gradient(circle at 85% 12%, #e9faf5 0, transparent 38%), #fff; }
+.hero-inner { min-height: calc(100svh - 77px); padding-block: clamp(56px,8vh,100px); grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(48px,7vw,100px); }
 .hero h1 { margin: 32px 0 27px; font-size: clamp(3.45rem, 5.65vw, 6.2rem); line-height: 1.14; font-weight: 780; letter-spacing: -.075em; word-break: keep-all; }
 .hero h1 em { color: var(--teal); font-style: normal; }
 .hero p { max-width: 510px; color: var(--muted); font-size: clamp(1rem,1.3vw,1.17rem); line-height: 1.8; }
