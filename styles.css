@@ -1,6 +1,7 @@
 /* Theme: change the shared text and accent colors here. */
 :root {
   color-scheme: light;
+  --header-height: 100px;
   --white: #fff;
   font-family: Inter, "Segoe UI", "Malgun Gothic", sans-serif;
   font-synthesis: none;
@@ -451,7 +452,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 76px;
+  min-height: var(--header-height);
 }
 
 .wordmark {
@@ -465,12 +466,25 @@ body {
   letter-spacing: -.025em;
 }
 
-.wordmark-icon {
+.wordmark-logo {
+  position: relative;
   display: block;
-  width: 35px;
-  height: 35px;
-  border-radius: 10px;
-  object-fit: cover;
+  width: 170px;
+  height: 90px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000;
+}
+
+.wordmark-logo img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 270px;
+  height: 270px;
+  max-width: none;
+  transform: translate(-50%, -50%);
 }
 
 .wordmark small {
@@ -542,14 +556,14 @@ nav a[aria-current="page"], .community-nav[aria-current="page"] {
 }
 
 .hero {
-  min-height: calc(100svh - 77px);
+  min-height: calc(100svh - var(--header-height));
   color: var(--ink);
   background: radial-gradient(circle at 85% 12%, #e9faf5 0, transparent 38%), #fff;
 }
 
 .hero-inner {
   display: grid;
-  min-height: calc(100svh - 77px);
+  min-height: calc(100svh - var(--header-height));
   padding-block: clamp(56px,8vh,100px);
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   align-items: center;
@@ -860,9 +874,9 @@ nav a[aria-current="page"], .community-nav[aria-current="page"] {
 
 /* Vestia is a separate community view, so the project pages stay focused. */
 .community {
-  min-height: calc(100svh - 77px);
+  min-height: calc(100svh - var(--header-height));
   background: radial-gradient(circle at 88% 10%, #eaf6ff, transparent 42%), #fff;
-  scroll-margin-top: 76px;
+  scroll-margin-top: var(--header-height);
 }
 
 .community-layout {
@@ -870,7 +884,7 @@ nav a[aria-current="page"], .community-nav[aria-current="page"] {
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   align-items: center;
   gap: clamp(40px, 7vw, 100px);
-  min-height: calc(100svh - 77px);
+  min-height: calc(100svh - var(--header-height));
   padding-block: clamp(24px, 4vh, 48px);
 }
 
@@ -947,7 +961,7 @@ nav a[aria-current="page"], .community-nav[aria-current="page"] {
   padding-block: 54px 76px;
   padding: 0;
   background: #fff;
-  scroll-margin-top: 76px;
+  scroll-margin-top: var(--header-height);
 }
 
 .project-toolbar {
@@ -1629,7 +1643,7 @@ nav a[aria-current="page"], .community-nav[aria-current="page"] {
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
   position: sticky;
-  top: 76px;
+  top: var(--header-height);
   z-index: 10;
   gap: 7px;
   flex-wrap: wrap;
@@ -1822,22 +1836,22 @@ nav a[aria-current="page"], .community-nav[aria-current="page"] {
 }
 
 @media (max-width: 600px) {
+  :root { --header-height: 84px; }
+
   .container {
     width: min(100% - 32px, 550px);
   }
 
   .header-inner {
-    min-height: 66px;
+    min-height: var(--header-height);
   }
 
   .wordmark small {
     display: none;
   }
 
-  .wordmark-icon {
-    width: 31px;
-    height: 31px;
-  }
+  .wordmark-logo { width: 140px; height: 75px; }
+  .wordmark-logo img { width: 230px; height: 230px; }
 
   .site-header .community-nav {
     padding-inline: 10px;
@@ -2022,7 +2036,7 @@ nav a[aria-current="page"], .community-nav[aria-current="page"] {
   }
 
   .case-nav {
-    top: 66px;
+    top: var(--header-height);
     gap: 4px;
     padding: 9px;
   }

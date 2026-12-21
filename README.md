@@ -10,7 +10,8 @@ APG와 DU PASS 프로젝트, 정보보안 Discord 커뮤니티 Vestia를 소개�
 | --- | --- |
 | 첫 화면 문구, 프로젝트 소개, 상세 글 | `index.html`에서 `id="apg"` 또는 `id="du-pass"` 검색 |
 | Vestia 설명과 Discord 초대 링크 | `index.html`에서 `id="vestia"` 검색. ‘Vestia 입장하기’ 버튼의 링크 수정 |
-| 탭 아이콘과 헤더 로고 | `vestia-logo.png` 파일 교체. `index.html`의 `rel="icon"`과 `wordmark-icon`이 사용 |
+| 탭 아이콘 | `vestia-logo.png` 파일 교체. `index.html`의 `rel="icon"`이 사용 |
+| 헤더의 VESTIA 로고 | `vestia-header.png` 파일 교체. 크기와 잘림 범위는 `styles.css`의 `.wordmark-logo`에서 조절 |
 | 색상, 글자 크기, 여백, 모바일 화면 | `styles.css`의 맨 위 `:root`와 아래쪽 `@media` 규칙 |
 | APG 예시 결과와 DU PASS 출석 결과 | `demo.js` 맨 위 `domainSamples`, `attendanceSamples` |
 
