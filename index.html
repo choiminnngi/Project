@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="최민기의 보안 프로젝트 포트폴리오. APG와 DU PASS의 동작을 체험해 보세요.">
   <title>최민기 · 보안 프로젝트</title>
-  <link rel="stylesheet" href="./styles.css?v=2">
-  <script src="./demo.js?v=2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script>document.documentElement.dataset.view = location.hash.startsWith('#apg') ? 'apg' : location.hash.startsWith('#du-pass') ? 'du-pass' : 'home';</script>
+  <script src="./demo.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
@@ -14,8 +15,8 @@
     <div class="container header-inner">
       <a href="#main" class="wordmark">최민기</a>
       <nav aria-label="프로젝트">
-        <a href="#apg">APG</a>
-        <a href="#du-pass">DU PASS</a>
+        <a href="#apg" data-project-link="apg">APG</a>
+        <a href="#du-pass" data-project-link="du-pass">DU PASS</a>
       </nav>
     </div>
   </header>
@@ -34,6 +35,7 @@
     </section>
 
     <section class="container project" id="apg" aria-labelledby="apg-title">
+      <div class="project-toolbar"><a href="#main">← 프로젝트 목록</a><span>PROJECT 01 / 02</span></div>
       <div class="project-showcase">
       <div class="project-info">
         <h2 id="apg-title">APG</h2>
@@ -79,6 +81,7 @@
     </section>
 
     <section class="container project" id="du-pass" aria-labelledby="du-title">
+      <div class="project-toolbar"><a href="#main">← 프로젝트 목록</a><span>PROJECT 02 / 02</span></div>
       <div class="project-showcase">
       <div class="project-info">
         <h2 id="du-title">DU PASS</h2>
@@ -133,3 +136,4 @@
   <footer class="container site-footer"><span>최민기 · 보안 프로젝트</span><a href="#main">맨 위로 ↑</a></footer>
 </body>
 </html>
+
