@@ -193,7 +193,7 @@ nav a[aria-current="page"] { background: #e5f7f1; color: #066b59; text-decoratio
 .card-visual { position: relative; display: block; height: 208px; width: 100%; flex: 1; min-height: 184px; }
 .browser-mark { display: grid; align-content: center; justify-items: center; transform: rotate(-8deg); }
 .browser-mark::before { content: ""; position: absolute; top: 27%; left: 6%; width: 88%; height: 55%; border: 2px solid #133c42; border-radius: 12px; background: #f9fffd; box-shadow: 11px 12px #1b77704a; }
-.browser-mark-bar { position: absolute; z-index: 1; top: 28%; left: 8%; display: flex; gap: 4px; }
+.browser-mark-bar { position: absolute; z-index: 1; top: calc(27% + 9px); left: calc(6% + 12px); display: flex; gap: 4px; }
 .browser-mark-bar i { width: 5px; height: 5px; border-radius: 50%; background: #77a49e; }
 .browser-mark-url { position: relative; z-index: 1; margin-top: -18px; padding: 9px 10px; border: 1px solid #b7d9d1; border-radius: 6px; background: #edf9f5; color: #456c6d; font-size: .64rem; font-weight: 700; white-space: nowrap; }
 .browser-mark-scan { position: absolute; z-index: 1; top: 57%; left: 17%; width: 66%; height: 2px; background: #0a9b80; box-shadow: 0 0 13px #0a9b80; }
