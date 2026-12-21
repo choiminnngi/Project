@@ -16,16 +16,22 @@ const attendanceSamples = {
     title: '출석 확인 완료',
     detail: '강의실 비콘의 모의 신호를 감지했습니다.',
     tone: 'success',
+    caption: 'BLE 신호 감지',
+    phone: '출석 완료',
   },
   outside: {
     title: '출석 확인 보류',
     detail: '모의 비콘 신호가 감지되지 않았습니다. 강의실 안에서 다시 확인하세요.',
     tone: 'review',
+    caption: '신호 미감지',
+    phone: '비콘 미감지',
   },
   'bluetooth-off': {
     title: '블루투스가 꺼져 있습니다',
     detail: '앱에서는 블루투스를 켠 뒤 다시 출석을 확인할 수 있습니다.',
     tone: 'review',
+    caption: '스캔 중지',
+    phone: '블루투스 꺼짐',
   },
 };
 
@@ -63,14 +69,26 @@ domainForm.addEventListener('change', () => {
 
 const attendanceForm = document.querySelector('#attendance-form');
 const attendanceResult = document.querySelector('#attendance-result');
+const beaconVisual = document.querySelector('#ble-visual');
+const beaconCaption = document.querySelector('#ble-caption');
+const phoneStatus = document.querySelector('#phone-status');
+
+function showBeaconState(state, caption, phone) {
+  beaconVisual.dataset.state = state;
+  beaconCaption.textContent = caption;
+  phoneStatus.textContent = phone;
+}
 
 attendanceForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const location = new FormData(attendanceForm).get('location');
-  showResult(attendanceResult, attendanceSamples[location]);
+  const sample = attendanceSamples[location];
+  showResult(attendanceResult, sample);
+  showBeaconState(location, sample.caption, sample.phone);
 });
 
 attendanceForm.addEventListener('change', () => {
+  showBeaconState('waiting', 'BLE 신호 대기', '출석 대기');
   showResult(attendanceResult, {
     title: '확인 대기',
     detail: '선택한 위치에서 출석을 확인하세요.',

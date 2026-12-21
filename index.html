@@ -34,6 +34,7 @@
     </section>
 
     <section class="container project" id="apg" aria-labelledby="apg-title">
+      <div class="project-showcase">
       <div class="project-info">
         <h2 id="apg-title">APG</h2>
         <p class="lead">피싱 사이트를 구분하는 크롬 확장 프로그램</p>
@@ -58,9 +59,27 @@
           <p class="demo-note">가상 주소의 점수는 원본 로직에서 계산했습니다. 외부 위협 응답은 모의 데이터입니다.</p>
         </div>
       </section>
+      </div>
+      <div class="case-study">
+  <nav class="case-nav" aria-label="APG 상세 항목"><a href="#apg-detail-1">문제와 기여</a><a href="#apg-detail-2">구현 구조</a><a href="#apg-detail-3">문제 해결</a><a href="#apg-detail-4">검증과 시연</a></nav>
+  <article class="chapter" id="apg-detail-1" aria-labelledby="apg-detail-1-title">
+  <header><span class="chapter-tag">문제와 기여</span><h3 id="apg-detail-1-title">의심스러운 주소를 브라우저에서 확인하다</h3><p>외부 위협 조회와 URL 특징 분석을 결합해, 피싱이 의심되는 페이지를 열었을 때 경고를 표시하고 다음 행동을 선택할 수 있게 하는 확장 프로그램입니다.</p></header>
+  <div><section class="block"><dl class="case-facts"><dt>프로젝트</dt><dd>2025년 1학기 캡스톤디자인 · 3인 팀</dd><dt>역할</dt><dd>팀장 · 검사 흐름 설계, 외부 위협 조회 연동, 통합 점검</dd><dt>기술</dt><dd>JavaScript, Chrome Manifest V3, Google Safe Browsing</dd></dl></section><section class="block"><h4>해결하려던 문제</h4><p>검색 결과나 광고를 통해 공식 서비스와 비슷한 페이지에 도달하면 주소만 보고 사칭 여부를 알아차리기 어렵습니다. 기존 피싱 탐지 논문을 검토한 뒤, 별도 프로그램을 실행할 필요 없이 Chrome에서 방문 주소를 확인하고 의심 상황에 경고를 보여주는 방식을 제안했습니다.</p></section><section class="block"><h4>내가 맡은 결정과 작업</h4><ul><li>도메인 유사도 등 URL 특징과 외부 위협 조회를 조합하고, 판정 결과가 경고 화면으로 이어지는 흐름을 제안했습니다.</li><li>Google Safe Browsing API의 위협 일치 응답을 경고 판단에 연결하고, 응답을 대체한 테스트에서 결합 경로를 확인했습니다.</li><li>팀원들과 URL 감지·화면, 점수 규칙·UI, API 연동의 책임을 나누고, 기능을 합친 뒤 URL 감지부터 경고 표시까지 점검했습니다.</li></ul></section><section class="block chapter-note"><h4>프로젝트 결과</h4><p>제1저자로 논문을 투고하고 2025년 11월 대한임베디드공학회 추계학술대회에서 포스터를 발표했습니다.</p></section></div>
+</article><article class="chapter" id="apg-detail-2" aria-labelledby="apg-detail-2-title">
+  <header><span class="chapter-tag">구현 구조</span><h3 id="apg-detail-2-title">외부 조회와 로컬 점수의 역할을 나누다</h3><p>외부 조회는 등록된 위협과의 일치를 확인합니다. 로컬 규칙은 URL 문자열의 특징을 점수와 감점 사유로 정리합니다.</p></header>
+  <div><section class="block"><h4>원본 Chrome 확장 프로그램의 처리 흐름</h4><div class="flow-steps"><div class="flow-step"><strong>탭 로드 완료</strong><p>서비스 워커가 방문 URL을 가져옵니다.</p></div><div class="flow-step"><strong>두 가지 검사</strong><p>등록 위협 조회와 로컬 점수 계산이 각각 결과를 반환합니다.</p></div><div class="flow-step"><strong>사용자에게 표시</strong><p>판정을 저장하고, 경고 조건을 충족하면 경고 화면을 엽니다.</p></div></div></section><section class="block"><h4>구현 구성</h4><table class="case-table"><thead><tr><th scope="col">구성</th><th scope="col">담당하는 일</th></tr></thead><tbody><tr><td>서비스 워커</td><td>탭 이벤트를 처리하고 두 검사 결과를 조합합니다. 결과 저장과 경고 화면 전환을 담당합니다.</td></tr><tr><td>도메인 점수 모듈</td><td>URL을 파싱해 스킴, 호스트명, 공식 도메인과의 편집거리 등을 평가하고 점수와 근거를 반환합니다.</td></tr><tr><td>위협 조회 모듈</td><td>Google Safe Browsing에 검사 대상 URL을 전달하고 위협 목록과 일치하는지 확인합니다.</td></tr><tr><td>팝업·경고 화면</td><td>팝업은 최근 점수와 보호 설정을 보여주고, 경고 화면에서는 사용자가 다음 행동을 선택합니다.</td></tr></tbody></table></section><section class="block chapter-note"><h4>판정 우선순위</h4><p>외부 위협 조회에서 일치가 확인되면 로컬 점수가 높아도 경고를 표시합니다. 두 검사 결과를 분리해, 이미 등록된 위협 정보가 로컬 점수에 묻히지 않도록 구성했습니다.</p></section></div>
+</article><article class="chapter" id="apg-detail-3" aria-labelledby="apg-detail-3-title">
+  <header><span class="chapter-tag">문제 해결</span><h3 id="apg-detail-3-title">경고 반복과 모듈 로딩 문제를 정리하다</h3><p>팀 통합 단계에서 사용자 선택이 사라지는 문제와 점수 모듈이 시작되지 않는 문제를 확인했습니다.</p></header>
+  <div><section class="block"><h4>수정 전후</h4><table class="case-table"><thead><tr><th scope="col">문제</th><th scope="col">팀에서 적용한 변경</th></tr></thead><tbody><tr><td>사용자가 ‘그래도 접속’을 선택해도 같은 URL을 다시 검사하며 경고가 반복됐습니다.</td><td>해당 URL에 대한 확인을 저장하고 다음 처리에서 한 번 적용한 뒤 삭제하도록 바꿨습니다.</td></tr><tr><td>패키지 이름으로 지정한 편집거리 모듈을 브라우저가 읽지 못해 점수 계산이 시작되지 않았습니다.</td><td>편집거리 계산을 로컬 JavaScript 모듈로 분리하고 상대 경로로 불러오도록 바꿨습니다.</td></tr><tr><td>외부의 위협 일치 응답을 단순 감점으로 처리하면 로컬 점수와 판정 근거가 섞였습니다.</td><td>외부 일치를 별도 경고 조건으로 분리하고, 모의 응답을 이용해 판정 경로를 점검했습니다.</td></tr></tbody></table></section><section class="block"><h4>경고 이후의 동작까지 확인한 이유</h4><p>탐지 결과가 맞더라도 사용자가 경고 화면을 닫을 수 없으면 정상 사용을 방해합니다. 경고 표시와 사용자의 다음 선택을 한 흐름으로 보고, 사용자가 승인한 결과가 필요한 시점에만 반영되는지 확인했습니다.</p></section><section class="block"><h4>통합 점검에서 한 일</h4><p>탭에서 얻은 주소가 두 검사로 전달되는지, 판정 결과가 저장되는지, 의심 상황에서 경고 화면으로 이동하는지 순서대로 점검했습니다. 반복 경고와 모듈 경로 관련 변경은 팀 회의록에 정리했습니다.</p></section></div>
+</article><article class="chapter" id="apg-detail-4" aria-labelledby="apg-detail-4-title">
+  <header><span class="chapter-tag">검증과 시연</span><h3 id="apg-detail-4-title">점수와 경고의 관계를 직접 확인하다</h3><p>웹 체험은 가상 주소의 원본 점수와 모의 위협 응답을 사용합니다. 주소는 외부 서비스로 전송하지 않습니다.</p></header>
+  <div><section class="block"><h4>공개 체험 시나리오</h4><table class="case-table"><thead><tr><th scope="col">입력</th><th scope="col">확인할 결과</th></tr></thead><tbody><tr><td>기본 예시 주소 검사</td><td>APG 점수 100점. 이 예시에서 감점 항목이 확인되지 않았습니다.</td></tr><tr><td>다른 예시 주소 검사</td><td>APG 점수 75점. HTTPS를 사용하지 않고 로그인 관련 단어가 포함된 두 가지 사유를 표시합니다.</td></tr><tr><td>외부 위협 일치 선택</td><td>모의 위협 일치 응답을 적용하면 로컬 점수와 별개로 경고가 표시됩니다.</td></tr></tbody></table></section><section class="block"><h4>확인한 범위</h4><ul><li>공개 체험의 두 점수는 제공된 원본 모듈을 로컬에서 실행해 얻었습니다.</li><li>프로젝트의 오프라인 검증 기록에는 편집거리 기본 동작, 경고 점수의 경계, 외부 위협 응답 우선 처리, 사용자 승인 1회 적용이 포함돼 있습니다.</li><li>원본 확장은 탭 로드 완료 후 판정합니다. HTTPS는 URL의 스킴을 확인하며, 실제 인증서 검증과 Chrome·외부 API를 연결한 재시험은 추가 검증 항목입니다.</li></ul></section><section class="block chapter-note"><h4>후속 개선</h4><p>외부 조회에 실패한 상황에서도 로컬 검사가 일관되게 계속되도록 하고, 탭별 최근 검사 결과와 팝업·경고의 판정 기준을 정리할 수 있습니다.</p></section></div>
+</article>
+</div>
     </section>
 
     <section class="container project" id="du-pass" aria-labelledby="du-title">
+      <div class="project-showcase">
       <div class="project-info">
         <h2 id="du-title">DU PASS</h2>
         <p class="lead">BLE 비콘을 활용한 출석 확인 앱</p>
@@ -70,6 +89,11 @@
       <section class="demo" aria-labelledby="du-demo-title">
         <header class="demo-header"><h3 id="du-demo-title">현장 출석 확인 체험</h3><span>모의 비콘</span></header>
         <div class="demo-body">
+          <div id="ble-visual" class="ble-visual" data-state="waiting" aria-hidden="true">
+            <div class="ble-device"><div class="beacon-shape"><span></span></div><span class="device-label">강의실 비콘</span></div>
+            <div class="ble-channel"><div class="signal-waves"><i></i><i></i><i></i></div><span id="ble-caption">BLE 신호 대기</span></div>
+            <div class="ble-device"><div class="phone-shape"><div class="phone-screen"><span class="phone-indicator"></span><strong id="phone-status">출석 대기</strong></div></div><span class="device-label">학생 휴대폰</span></div>
+          </div>
           <form id="attendance-form">
             <fieldset>
               <legend>가상 위치</legend>
@@ -87,6 +111,23 @@
           <p class="demo-note">2025년 Android 프로토타입의 최초 출석 확인 흐름을 재현합니다. 비콘은 모의 신호입니다.</p>
         </div>
       </section>
+      </div>
+      <div class="case-study">
+  <nav class="case-nav" aria-label="DU PASS 상세 항목"><a href="#du-pass-detail-1">문제와 기여</a><a href="#du-pass-detail-2">구현 구조</a><a href="#du-pass-detail-3">설계 판단</a><a href="#du-pass-detail-4">검증과 시연</a></nav>
+  <article class="chapter" id="du-pass-detail-1" aria-labelledby="du-pass-detail-1-title">
+  <header><span class="chapter-tag">문제와 기여</span><h3 id="du-pass-detail-1-title">출석 편의와 강의실 근접 확인을 함께 다루다</h3><p>강의실의 BLE 비콘을 휴대폰에서 감지해 QR 촬영 단계를 줄이고, 출석을 확인하는 시점에 강의실 근접 여부를 판단하는 팀 프로젝트입니다.</p></header>
+  <div><section class="block"><dl class="case-facts"><dt>프로젝트</dt><dd>팀 프로젝트 · 2025년 Android 백업 기준</dd><dt>역할</dt><dd>BLE 출석 방식 제안, 앱 화면 설계, 출결 예외 흐름 검토</dd><dt>기술</dt><dd>Flutter, Dart, BLE, Adobe XD</dd></dl></section><section class="block"><h4>해결하려던 문제</h4><p>기존 QR·웹 출석 흐름은 이동이 불편한 학생도 출석할 수 있게 마련됐지만, 강의실 밖에서 웹 출석을 등록하는 경우가 있었습니다. 앱이 강의실 비콘을 감지하면 QR을 찾아 촬영하는 수고를 줄이면서 현장 여부를 확인할 수 있다고 판단했습니다.</p></section><section class="block"><h4>내가 맡은 작업</h4><ul><li>강의실 비콘을 활용한 출석 방식을 제안하고, Adobe XD로 설계한 화면을 앱 구현에 활용했습니다.</li><li>학생이 돌아올 때마다 이전 이탈 시간이 초기화되는 경우를 검토하고, 연속 이탈과 누적 이탈을 구분하는 기준을 논의했습니다.</li><li>건강상 이유 등 정당한 외출을 고려해 학생에게 상태를 알리는 경고 화면과 유고결석 사유 입력 흐름을 검토했습니다.</li></ul></section><section class="block chapter-note"><h4>수상</h4><p>DU PASS로 2024학년도 대구대학교 정보통신대전 학생작품 경진대회 최우수상을 받았습니다. 기술 설명과 웹 체험은 이후 Android 백업에서 확인한 동작을 기준으로 작성했습니다.</p></section></div>
+</article><article class="chapter" id="du-pass-detail-2" aria-labelledby="du-pass-detail-2-title">
+  <header><span class="chapter-tag">구현 구조</span><h3 id="du-pass-detail-2-title">비콘 신호에서 출석 화면까지</h3><p>강의실 비콘이 신호를 송출하고, 휴대폰이 스캔 결과를 바탕으로 최초 출석 여부를 화면에 표시합니다.</p></header>
+  <div><section class="block"><h4>BLE 출석 확인 흐름</h4><div class="beacon-summary"><strong>강의실 비콘</strong><span>BLE 신호 →</span><strong>휴대폰 스캔</strong></div></section><section class="block"><h4>Android 소스에서 확인한 동작</h4><table class="case-table"><thead><tr><th scope="col">구성</th><th scope="col">동작</th></tr></thead><tbody><tr><td>블루투스 상태·권한</td><td>출석 화면에서 블루투스가 켜져 있는지 확인합니다. 권한이 필요한 상태를 안내합니다.</td></tr><tr><td>비콘 스캔</td><td>최대 5초 동안 광고 신호를 스캔하고 iBeacon 형식과 수신 신호 세기 조건을 확인합니다.</td></tr><tr><td>결과와 재시도</td><td>감지되면 출석 결과와 시각을 표시합니다. 미감지 시 안내를 보여주고 다시 시도할 수 있습니다.</td></tr><tr><td>스캔 정리</td><td>성공·실패가 결정되거나 화면을 닫으면 스캔과 결과 구독을 정리합니다.</td></tr></tbody></table></section><section class="block"><h4>강의 선택과 출결 조회</h4><p>강의 원본과 로컬 저장 데이터는 날짜와 시간 표기 방식이 달랐습니다. 팀 앱에서 두 형식을 같은 강의 모델로 변환해 검색과 선택 과목 복원에 사용했습니다. 출결 조회는 샘플 기록을 표시하고, 이의신청과 유고결석 화면으로 연결합니다.</p></section></div>
+</article><article class="chapter" id="du-pass-detail-3" aria-labelledby="du-pass-detail-3-title">
+  <header><span class="chapter-tag">설계 판단</span><h3 id="du-pass-detail-3-title">한 번의 출석 확인과 수업 중 상태를 구분하다</h3><p>비콘을 한 번 감지한 결과는 최초 출석을 확인하는 데 쓸 수 있습니다. 그 뒤 이탈과 복귀를 반영하려면 별도의 시간·상태 설계가 필요합니다.</p></header>
+  <div><section class="block"><h4>후속 설계에서 검토한 사례</h4><table class="case-table"><thead><tr><th scope="col">사례</th><th scope="col">검토한 설계</th></tr></thead><tbody><tr><td>여러 번 자리를 비웠다가 복귀</td><td>복귀 시 연속 이탈은 끝내되, 이전 이탈 시간은 누적값에 남기는 방향을 검토했습니다.</td></tr><tr><td>수신 상태가 계속 바뀜</td><td>한 번 반환되는 출석 결과와 이후 이탈·복귀 상태를 분리하고, 상태 스트림으로 화면에 전달하는 예시를 검토했습니다.</td></tr><tr><td>감시 시간과 누적 기준이 맞지 않음</td><td>고정 감시 구간이 누적 기준보다 짧아 판정에 도달할 수 없는 문제를 발견했습니다. 감시 종료 시점과 이탈 기준을 분리하는 안을 검토했습니다.</td></tr><tr><td>정당한 외출</td><td>학생이 이탈 상태를 확인하고 사유를 제출할 수 있도록 경고와 유고결석 입력 흐름을 논의했습니다.</td></tr></tbody></table></section><section class="block"><h4>저장·조회 오류에서 확인할 점</h4><p>출결 모델을 가져온 뒤에도 IDE 진단이 남았습니다. 백업에는 필드 구성이 다른 두 출결 모델이 있어, 재현 시 사용 화면의 import 경로와 모델 타입, 저장 형식을 대조할 필요가 있습니다. 당시 진단 메시지와 원인 확정 기록은 남아 있지 않습니다.</p></section><section class="block chapter-note"><h4>구현 범위</h4><p>Android 백업에서 확인한 출석 판정은 최초 확인까지입니다. 수업 중 누적 이탈과 복귀 갱신은 후속 설계 예시에 해당합니다.</p></section></div>
+</article><article class="chapter" id="du-pass-detail-4" aria-labelledby="du-pass-detail-4-title">
+  <header><span class="chapter-tag">검증과 시연</span><h3 id="du-pass-detail-4-title">장비 없이 최초 출석 흐름을 체험하다</h3><p>웹에서 위치를 선택하고 출석을 확인하면, 모의 비콘 신호와 휴대폰 화면이 조건에 따라 바뀝니다.</p></header>
+  <div><section class="block"><h4>공개 체험 시나리오</h4><table class="case-table"><thead><tr><th scope="col">선택</th><th scope="col">휴대폰에서 확인할 결과</th></tr></thead><tbody><tr><td>강의실 안</td><td>비콘 신호가 표시되고 휴대폰 화면이 출석 완료로 바뀝니다.</td></tr><tr><td>강의실 밖</td><td>모의 비콘이 감지되지 않아 출석 확인을 보류하고 재시도할 수 있습니다.</td></tr><tr><td>블루투스 꺼짐</td><td>휴대폰에서 블루투스를 켠 뒤 다시 시도하라는 안내가 나옵니다.</td></tr></tbody></table></section><section class="block"><h4>확인한 범위</h4><ul><li>Android 백업의 출석 화면과 스캔 코드에서 감지 성공·실패와 블루투스 상태 안내를 확인했습니다.</li><li>공개 웹 체험은 화면 흐름을 재현합니다. 실기기 비콘 수신 거리나 출석 판정 정확도는 측정 결과가 없습니다.</li><li>학교 출결 시스템 연동과 유고결석 전송·심사는 백업에서 확인되지 않았습니다.</li></ul></section><section class="block chapter-note"><h4>실기기 후속 검증</h4><p>권한 거부 후 복구, 스캔 도중 화면 닫기, 반복 재시도, 복귀 후 누적 시간 유지 순으로 확인하면 구현과 설계의 경계를 검증할 수 있습니다.</p></section></div>
+</article>
+</div>
     </section>
   </main>
   <footer class="container site-footer"><span>최민기 · 보안 프로젝트</span><a href="#main">맨 위로 ↑</a></footer>
