@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="최민기의 보안 프로젝트 포트폴리오. APG와 DU PASS의 동작을 체험해 보세요.">
+  <meta name="description" content="최민기의 보안 프로젝트 포트폴리오. APG와 DU PASS의 설계, 구현 과정과 동작을 살펴보세요.">
   <title>최민기 · 보안 프로젝트</title>
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <script>document.documentElement.dataset.view = location.hash.startsWith('#apg') ? 'apg' : location.hash.startsWith('#du-pass') ? 'du-pass' : 'home';</script>
-  <script src="./demo.js?v=3" defer></script>
+  <script src="./demo.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#main" class="wordmark">최민기</a>
+      <a href="#main" class="wordmark"><span class="wordmark-icon" aria-hidden="true">M</span><span>최민기 <small>PORTFOLIO</small></span></a>
       <nav aria-label="프로젝트">
         <a href="#apg" data-project-link="apg">APG</a>
         <a href="#du-pass" data-project-link="du-pass">DU PASS</a>
@@ -23,46 +23,60 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-inner">
-        <div>
-          <h1 id="hero-title">보안 프로젝트<br>포트폴리오</h1>
-          <p>피싱 사이트 탐지와 현장 출석 확인.<br class="wide-only"> 두 프로젝트의 설계와 구현을 소개합니다.</p>
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-line"></span> SECURITY PROJECT PORTFOLIO</span>
+          <h1 id="hero-title">문제를 찾고,<br><em>동작하는 해법</em>을<br>만듭니다.</h1>
+          <p>피싱 사이트 판별과 강의실 출석 확인. 두 프로젝트의 문제 정의부터 구현, 검증까지 소개합니다.</p>
+          <span class="hero-caption">SELECT A PROJECT <span aria-hidden="true">↘</span></span>
         </div>
-        <div class="hero-links">
-          <a href="#apg"><span><strong>APG</strong><small>피싱 도메인 판별</small></span><span aria-hidden="true">↘</span></a>
-          <a href="#du-pass"><span><strong>DU PASS</strong><small>BLE 기반 출석 확인</small></span><span aria-hidden="true">↘</span></a>
+        <div class="hero-links" aria-label="프로젝트 선택">
+          <a class="project-card apg-card" href="#apg">
+            <span class="card-top"><span>01 / SECURITY</span><span class="card-arrow" aria-hidden="true">↗</span></span>
+            <span class="card-visual browser-mark" aria-hidden="true"><span class="browser-mark-bar"><i></i><i></i><i></i></span><span class="browser-mark-url">campus-login.example</span><span class="browser-mark-scan"></span><span class="browser-mark-label">URL CHECK</span></span>
+            <span class="card-bottom"><strong>APG</strong><span>피싱 도메인 판별<br><small>Chrome 확장 프로그램</small></span></span>
+          </a>
+          <a class="project-card du-card" href="#du-pass">
+            <span class="card-top"><span>02 / APPLICATION</span><span class="card-arrow" aria-hidden="true">↗</span></span>
+            <span class="card-visual connection-mark" aria-hidden="true"><span class="connection-beacon"><i></i></span><span class="connection-pulse"><i></i><i></i><i></i></span><span class="connection-phone"><i></i><b>✓</b></span></span>
+            <span class="card-bottom"><strong>DU PASS</strong><span>BLE 기반 출석 확인<br><small>Flutter 앱 프로토타입</small></span></span>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="container project" id="apg" aria-labelledby="apg-title">
-      <div class="project-toolbar"><a href="#main">← 프로젝트 목록</a><span>PROJECT 01 / 02</span></div>
-      <div class="project-showcase">
-      <div class="project-info">
-        <h2 id="apg-title">APG</h2>
-        <p class="lead">피싱 사이트를 구분하는 크롬 확장 프로그램</p>
-        <p>URL의 로컬 점수와 Google Safe Browsing의 위협 조회 결과를 결합해 경고를 표시하는 Chrome 확장 프로그램입니다. 3인 팀의 팀장으로 도메인 검사 흐름을 설계하고, Safe Browsing 연동과 확장 기능 통합 점검을 맡았습니다.</p>
-        <p class="achievement"><strong>제1저자 논문 투고 및 포스터 발표</strong><br>대한임베디드공학회 추계학술대회 · 2025. 11</p>
-      </div>
-      <section class="demo" aria-labelledby="apg-demo-title">
-        <header class="demo-header"><h3 id="apg-demo-title">도메인 검사 체험</h3><span>예시 데이터</span></header>
-        <div class="demo-body">
-          <form id="domain-form">
-            <label for="domain-sample">검사할 예시 주소</label>
-            <select id="domain-sample">
-              <option value="standard">https://campusportal.example</option>
-              <option value="review">http://campus-login.example</option>
-            </select>
-            <label class="option"><input type="checkbox" id="threat-match"> 외부 조회에서 위협이 일치한 상황 재현</label>
-            <button type="submit">검사 실행</button>
-          </form>
-          <div class="result" id="domain-result" role="status" aria-atomic="true">
-            <strong>검사 대기</strong><p>예시 도메인을 선택하고 검사를 실행하세요.</p>
+    <section class="project" id="apg" aria-labelledby="apg-title">
+      <div class="container">
+        <div class="project-toolbar"><a href="#main">← 프로젝트 목록</a><span>PROJECT 01 / 02</span></div>
+        <div class="project-showcase">
+          <div class="project-info">
+            <span class="eyebrow"><span class="eyebrow-line"></span> SECURITY / CHROME EXTENSION</span>
+            <h2 id="apg-title">APG<span class="title-period">.</span></h2>
+            <p class="lead">의심스러운 주소를<br>방문 중에 알아차릴 수 있도록</p>
+            <p>URL의 로컬 점수와 Google Safe Browsing의 위협 조회 결과를 결합해 경고를 표시하는 Chrome 확장 프로그램입니다. 3인 팀의 팀장으로 도메인 검사 흐름을 설계하고, Safe Browsing 연동과 확장 기능 통합 점검을 맡았습니다.</p>
+            <p class="achievement"><strong>제1저자 논문 투고 및 포스터 발표</strong><br>대한임베디드공학회 추계학술대회 · 2025. 11</p>
+            <a class="text-link" href="#apg-demo-title">동작 체험하기 <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="demo-note">가상 주소의 점수는 원본 로직에서 계산했습니다. 외부 위협 응답은 모의 데이터입니다.</p>
+          <div class="project-graphic apg-graphic" aria-hidden="true">
+            <div class="graphic-glow"></div><span class="graphic-note">ILLUSTRATIVE INTERFACE</span>
+            <div class="graphic-browser">
+              <div class="graphic-browser-top"><span><i></i><i></i><i></i></span><b>APG / URL INSPECTION</b></div>
+              <div class="graphic-address"><span>↗</span> campus-login.example</div>
+              <div class="graphic-analysis"><span><i>01</i> URL 특성 검사</span><strong>75 <small>/ 100</small></strong></div>
+              <div class="graphic-analysis"><span><i>02</i> 위협 조회 결과</span><strong class="graphic-pending">모의 데이터</strong></div>
+              <div class="graphic-verdict"><span>!</span><div><strong>검토가 필요한 주소</strong><small>예시 데이터에 기반한 화면</small></div></div>
+            </div>
+            <div class="graphic-orbit orbit-one"></div><div class="graphic-orbit orbit-two"></div>
+          </div>
         </div>
-      </section>
       </div>
-      <div class="case-study">
+      <div class="project-band apg-band"><div class="container band-inner"><div><span class="band-kicker">HOW APG WORKS</span><h3>주소를 살펴보고,<br>위험 신호를 연결합니다.</h3></div><div class="band-steps"><div><span>01</span><strong>URL 특성 점수화</strong><small>주소의 로컬 규칙 확인</small></div><div><span>02</span><strong>위협 결과 조회</strong><small>Safe Browsing 연동</small></div><div><span>03</span><strong>경고 판단</strong><small>검사 결과에 따른 표시</small></div></div></div></div>
+      <div class="container">
+        <div class="demo-section">
+          <div class="demo-copy"><span class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE DEMO</span><h3>도메인 판별 흐름을<br>직접 확인해 보세요.</h3><p>예시 주소를 선택하면 원본 로직으로 계산한 점수를 볼 수 있습니다. 외부 위협 응답은 모의 상황으로 재현합니다.</p></div>
+          <section class="demo" aria-labelledby="apg-demo-title"><header class="demo-header"><h3 id="apg-demo-title">도메인 검사 체험</h3><span>예시 데이터</span></header><div class="demo-body"><form id="domain-form"><label for="domain-sample">검사할 예시 주소</label><select id="domain-sample"><option value="standard">https://campusportal.example</option><option value="review">http://campus-login.example</option></select><label class="option"><input type="checkbox" id="threat-match"> 외부 조회에서 위협이 일치한 상황 재현</label><button type="submit">검사 실행 <span aria-hidden="true">↗</span></button></form><div class="result" id="domain-result" role="status" aria-atomic="true"><strong>검사 대기</strong><p>예시 도메인을 선택하고 검사를 실행하세요.</p></div><p class="demo-note">가상 주소의 점수는 원본 로직에서 계산했습니다. 외부 위협 응답은 모의 데이터입니다.</p></div></section>
+        </div>
+        <div class="case-study">
+  <div class="case-study-head"><div><span>PROJECT DEEP DIVE</span><h3>설계부터 검증까지.</h3></div><p>문제 정의, 구현 구조, 시행착오와 확인 과정을 순서대로 정리했습니다.</p></div>
   <nav class="case-nav" aria-label="APG 상세 항목"><a href="#apg-detail-1">문제와 기여</a><a href="#apg-detail-2">구현 구조</a><a href="#apg-detail-3">문제 해결</a><a href="#apg-detail-4">검증과 시연</a></nav>
   <article class="chapter" id="apg-detail-1" aria-labelledby="apg-detail-1-title">
   <header><span class="chapter-tag">문제와 기여</span><h3 id="apg-detail-1-title">의심스러운 주소를 브라우저에서 확인하다</h3><p>외부 위협 조회와 URL 특징 분석을 결합해, 피싱이 의심되는 페이지를 열었을 때 경고를 표시하고 다음 행동을 선택할 수 있게 하는 확장 프로그램입니다.</p></header>
@@ -78,44 +92,32 @@
   <div><section class="block"><h4>공개 체험 시나리오</h4><table class="case-table"><thead><tr><th scope="col">입력</th><th scope="col">확인할 결과</th></tr></thead><tbody><tr><td>기본 예시 주소 검사</td><td>APG 점수 100점. 이 예시에서 감점 항목이 확인되지 않았습니다.</td></tr><tr><td>다른 예시 주소 검사</td><td>APG 점수 75점. HTTPS를 사용하지 않고 로그인 관련 단어가 포함된 두 가지 사유를 표시합니다.</td></tr><tr><td>외부 위협 일치 선택</td><td>모의 위협 일치 응답을 적용하면 로컬 점수와 별개로 경고가 표시됩니다.</td></tr></tbody></table></section><section class="block"><h4>확인한 범위</h4><ul><li>공개 체험의 두 점수는 제공된 원본 모듈을 로컬에서 실행해 얻었습니다.</li><li>프로젝트의 오프라인 검증 기록에는 편집거리 기본 동작, 경고 점수의 경계, 외부 위협 응답 우선 처리, 사용자 승인 1회 적용이 포함돼 있습니다.</li><li>원본 확장은 탭 로드 완료 후 판정합니다. HTTPS는 URL의 스킴을 확인하며, 실제 인증서 검증과 Chrome·외부 API를 연결한 재시험은 추가 검증 항목입니다.</li></ul></section><section class="block chapter-note"><h4>후속 개선</h4><p>외부 조회에 실패한 상황에서도 로컬 검사가 일관되게 계속되도록 하고, 탭별 최근 검사 결과와 팝업·경고의 판정 기준을 정리할 수 있습니다.</p></section></div>
 </article>
 </div>
+      </div>
     </section>
 
-    <section class="container project" id="du-pass" aria-labelledby="du-title">
-      <div class="project-toolbar"><a href="#main">← 프로젝트 목록</a><span>PROJECT 02 / 02</span></div>
-      <div class="project-showcase">
-      <div class="project-info">
-        <h2 id="du-title">DU PASS</h2>
-        <p class="lead">BLE 비콘을 활용한 출석 확인 앱</p>
-        <p>QR 촬영 단계를 줄이기 위해 Flutter 앱에서 강의실 BLE 비콘을 감지하는 방식을 제안했습니다. Adobe XD로 화면을 설계하고, 반복 이탈과 정당한 외출을 출결에 반영하는 흐름도 검토했습니다.</p>
-        <p class="achievement"><strong>정보통신대전 학생작품 경진대회 최우수상</strong><br>대구대학교 정보통신대학 · 2024. 10</p>
-      </div>
-      <section class="demo" aria-labelledby="du-demo-title">
-        <header class="demo-header"><h3 id="du-demo-title">현장 출석 확인 체험</h3><span>모의 비콘</span></header>
-        <div class="demo-body">
-          <div id="ble-visual" class="ble-visual" data-state="waiting" aria-hidden="true">
-            <div class="ble-device"><div class="beacon-shape"><span></span></div><span class="device-label">강의실 비콘</span></div>
-            <div class="ble-channel"><div class="signal-waves"><i></i><i></i><i></i></div><span id="ble-caption">BLE 신호 대기</span></div>
-            <div class="ble-device"><div class="phone-shape"><div class="phone-screen"><span class="phone-indicator"></span><strong id="phone-status">출석 대기</strong></div></div><span class="device-label">학생 휴대폰</span></div>
+    <section class="project" id="du-pass" aria-labelledby="du-title">
+      <div class="container">
+        <div class="project-toolbar"><a href="#main">← 프로젝트 목록</a><span>PROJECT 02 / 02</span></div>
+        <div class="project-showcase">
+          <div class="project-info">
+            <span class="eyebrow"><span class="eyebrow-line"></span> APPLICATION / BLE ATTENDANCE</span>
+            <h2 id="du-title">DU PASS<span class="title-period">.</span></h2>
+            <p class="lead">강의실의 신호를 감지해<br>출석을 확인하는 앱</p>
+            <p>QR 촬영 단계를 줄이기 위해 Flutter 앱에서 강의실 BLE 비콘을 감지하는 방식을 제안했습니다. Adobe XD로 화면을 설계하고, 반복 이탈과 정당한 외출을 출결에 반영하는 흐름도 검토했습니다.</p>
+            <p class="achievement"><strong>정보통신대전 학생작품 경진대회 최우수상</strong><br>대구대학교 정보통신대학 · 2024. 10</p>
+            <a class="text-link" href="#du-demo-title">동작 체험하기 <span aria-hidden="true">↗</span></a>
           </div>
-          <form id="attendance-form">
-            <fieldset>
-              <legend>가상 위치</legend>
-              <div class="choices">
-                <label><input type="radio" name="location" value="inside" checked> 강의실 안</label>
-                <label><input type="radio" name="location" value="outside"> 강의실 밖</label>
-                <label><input type="radio" name="location" value="bluetooth-off"> 블루투스 꺼짐</label>
-              </div>
-            </fieldset>
-            <button type="submit">출석 확인</button>
-          </form>
-          <div class="result" id="attendance-result" role="status" aria-atomic="true">
-            <strong>확인 대기</strong><p>가상 위치를 선택하고 출석 확인을 눌러보세요.</p>
-          </div>
-          <p class="demo-note">2025년 Android 프로토타입의 최초 출석 확인 흐름을 재현합니다. 비콘은 모의 신호입니다.</p>
+          <div class="project-graphic du-graphic" aria-hidden="true"><div class="graphic-glow"></div><span class="graphic-note">BLE ATTENDANCE / CONCEPT</span><div class="du-graphic-beacon"><i></i><small>강의실 비콘</small></div><div class="du-graphic-signal"><span></span><span></span><span></span><b>BLE 신호</b></div><div class="du-graphic-phone"><div class="du-phone-top"></div><div class="du-phone-screen"><span>DU PASS</span><b>✓</b><strong>출석 확인</strong><small>비콘 신호 감지</small></div></div><div class="du-graphic-floor"></div></div>
         </div>
-      </section>
       </div>
-      <div class="case-study">
+      <div class="project-band du-band"><div class="container band-inner"><div><span class="band-kicker">HOW DU PASS WORKS</span><h3>강의실 신호에서<br>출석 확인까지.</h3></div><div class="band-steps"><div><span>01</span><strong>비콘 신호</strong><small>강의실의 BLE 광고</small></div><div><span>02</span><strong>휴대폰 스캔</strong><small>앱에서 신호 감지</small></div><div><span>03</span><strong>결과 표시</strong><small>최초 출석 확인 흐름</small></div></div></div></div>
+      <div class="container">
+        <div class="demo-section">
+          <div class="demo-copy"><span class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE DEMO</span><h3>위치와 블루투스 상태에 따라<br>결과가 어떻게 달라질까요?</h3><p>강의실 안팎과 블루투스 상태를 선택해 출석 확인 흐름을 체험할 수 있습니다. 비콘과 신호는 웹에서 재현한 모의 화면입니다.</p></div>
+          <section class="demo" aria-labelledby="du-demo-title"><header class="demo-header"><h3 id="du-demo-title">현장 출석 확인 체험</h3><span>모의 비콘</span></header><div class="demo-body"><div id="ble-visual" class="ble-visual" data-state="waiting" aria-hidden="true"><div class="ble-device"><div class="beacon-shape"><span></span></div><span class="device-label">강의실 비콘</span></div><div class="ble-channel"><div class="signal-waves"><i></i><i></i><i></i></div><span id="ble-caption">BLE 신호 대기</span></div><div class="ble-device"><div class="phone-shape"><div class="phone-screen"><span class="phone-indicator"></span><strong id="phone-status">출석 대기</strong></div></div><span class="device-label">학생 휴대폰</span></div></div><form id="attendance-form"><fieldset><legend>가상 위치</legend><div class="choices"><label><input type="radio" name="location" value="inside" checked> 강의실 안</label><label><input type="radio" name="location" value="outside"> 강의실 밖</label><label><input type="radio" name="location" value="bluetooth-off"> 블루투스 꺼짐</label></div></fieldset><button type="submit">출석 확인 <span aria-hidden="true">↗</span></button></form><div class="result" id="attendance-result" role="status" aria-atomic="true"><strong>확인 대기</strong><p>가상 위치를 선택하고 출석 확인을 눌러보세요.</p></div><p class="demo-note">2025년 Android 프로토타입의 최초 출석 확인 흐름을 재현합니다. 비콘은 모의 신호입니다.</p></div></section>
+        </div>
+        <div class="case-study">
+  <div class="case-study-head"><div><span>PROJECT DEEP DIVE</span><h3>설계부터 검증까지.</h3></div><p>문제 정의, 구현 구조, 시행착오와 확인 과정을 순서대로 정리했습니다.</p></div>
   <nav class="case-nav" aria-label="DU PASS 상세 항목"><a href="#du-pass-detail-1">문제와 기여</a><a href="#du-pass-detail-2">구현 구조</a><a href="#du-pass-detail-3">설계 판단</a><a href="#du-pass-detail-4">검증과 시연</a></nav>
   <article class="chapter" id="du-pass-detail-1" aria-labelledby="du-pass-detail-1-title">
   <header><span class="chapter-tag">문제와 기여</span><h3 id="du-pass-detail-1-title">출석 편의와 강의실 근접 확인을 함께 다루다</h3><p>강의실의 BLE 비콘을 휴대폰에서 감지해 QR 촬영 단계를 줄이고, 출석을 확인하는 시점에 강의실 근접 여부를 판단하는 팀 프로젝트입니다.</p></header>
@@ -131,9 +133,10 @@
   <div><section class="block"><h4>공개 체험 시나리오</h4><table class="case-table"><thead><tr><th scope="col">선택</th><th scope="col">휴대폰에서 확인할 결과</th></tr></thead><tbody><tr><td>강의실 안</td><td>비콘 신호가 표시되고 휴대폰 화면이 출석 완료로 바뀝니다.</td></tr><tr><td>강의실 밖</td><td>모의 비콘이 감지되지 않아 출석 확인을 보류하고 재시도할 수 있습니다.</td></tr><tr><td>블루투스 꺼짐</td><td>휴대폰에서 블루투스를 켠 뒤 다시 시도하라는 안내가 나옵니다.</td></tr></tbody></table></section><section class="block"><h4>확인한 범위</h4><ul><li>Android 백업의 출석 화면과 스캔 코드에서 감지 성공·실패와 블루투스 상태 안내를 확인했습니다.</li><li>공개 웹 체험은 화면 흐름을 재현합니다. 실기기 비콘 수신 거리나 출석 판정 정확도는 측정 결과가 없습니다.</li><li>학교 출결 시스템 연동과 유고결석 전송·심사는 백업에서 확인되지 않았습니다.</li></ul></section><section class="block chapter-note"><h4>실기기 후속 검증</h4><p>권한 거부 후 복구, 스캔 도중 화면 닫기, 반복 재시도, 복귀 후 누적 시간 유지 순으로 확인하면 구현과 설계의 경계를 검증할 수 있습니다.</p></section></div>
 </article>
 </div>
+      </div>
     </section>
   </main>
-  <footer class="container site-footer"><span>최민기 · 보안 프로젝트</span><a href="#main">맨 위로 ↑</a></footer>
+  <footer class="site-footer"><div class="container footer-inner"><span>최민기 · 보안 프로젝트 포트폴리오</span><a href="#main">맨 위로 ↑</a></div></footer>
 </body>
 </html>
 
