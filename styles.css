@@ -447,9 +447,9 @@ body {
 }
 
 .header-inner {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 24px;
   min-height: 76px;
 }
@@ -466,15 +466,11 @@ body {
 }
 
 .wordmark-icon {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 35px;
   height: 35px;
   border-radius: 10px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 1.1rem;
-  font-weight: 800;
+  object-fit: cover;
 }
 
 .wordmark small {
@@ -490,9 +486,6 @@ nav {
   display: flex;
   gap: 8px;
 }
-
-.project-nav { justify-self: center; }
-.community-nav { justify-self: end; }
 
 nav a, .community-nav {
   font-weight: 650;
@@ -1772,10 +1765,6 @@ nav a[aria-current="page"], .community-nav[aria-current="page"] {
     width: min(100% - 48px, 720px);
   }
 
-  .header-inner { display: flex; gap: 12px; }
-  .project-nav { margin-left: auto; }
-  .community-nav { margin-left: 12px; }
-
   .community-layout {
     min-height: auto;
     grid-template-columns: 1fr;
@@ -1850,7 +1839,7 @@ nav a[aria-current="page"], .community-nav[aria-current="page"] {
     height: 31px;
   }
 
-  .site-header nav a, .site-header .community-nav {
+  .site-header .community-nav {
     padding-inline: 10px;
     font-size: .78rem;
   }
@@ -2062,9 +2051,7 @@ nav a[aria-current="page"], .community-nav[aria-current="page"] {
 @media (max-width: 370px) {
   .header-inner { gap: 8px; }
   .wordmark { gap: 6px; font-size: .86rem; }
-  .site-header nav { gap: 2px; }
-  .site-header nav a, .site-header .community-nav { padding-inline: 5px; font-size: .68rem; }
-  .community-nav { margin-left: 0; }
+  .site-header .community-nav { padding-inline: 5px; font-size: .68rem; }
 
   .eyebrow {
     font-size: .62rem;
