@@ -45,8 +45,8 @@ function syncProjectView() {
   }
   const target = hash && hash !== '#main' ? document.getElementById(hash.slice(1)) : null;
   requestAnimationFrame(() => {
-    if (target) target.scrollIntoView();
-    else window.scrollTo(0, 0);
+    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    else window.scrollTo({ top: 0, behavior: 'instant' });
   });
 }
 
