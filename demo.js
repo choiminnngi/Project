@@ -35,6 +35,24 @@ const attendanceSamples = {
   },
 };
 
+function syncProjectView() {
+  const hash = decodeURIComponent(location.hash);
+  const view = hash.startsWith('#apg') ? 'apg' : hash.startsWith('#du-pass') ? 'du-pass' : 'home';
+  document.documentElement.dataset.view = view;
+  for (const link of document.querySelectorAll('[data-project-link]')) {
+    if (link.dataset.projectLink === view) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  const target = hash && hash !== '#main' ? document.getElementById(hash.slice(1)) : null;
+  requestAnimationFrame(() => {
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  });
+}
+
+window.addEventListener('hashchange', syncProjectView);
+syncProjectView();
+
 function showResult(region, { title, detail, tone = 'waiting' }) {
   region.dataset.tone = tone;
   region.querySelector('strong').textContent = title;
@@ -94,3 +112,4 @@ attendanceForm.addEventListener('change', () => {
     detail: '선택한 위치에서 출석을 확인하세요.',
   });
 });
+
