@@ -1,3 +1,5 @@
+// 체험 문구와 결과를 바꿀 때는 이 두 데이터 묶음만 수정하면 됩니다.
+// 실제 주소 조회나 실제 비콘 연결은 하지 않습니다.
 const domainSamples = {
   standard: {
     title: 'APG 점수 100 / 100',
@@ -36,8 +38,10 @@ const attendanceSamples = {
 };
 
 function syncProjectView() {
-  const hash = decodeURIComponent(location.hash);
-  const view = hash.startsWith('#apg') ? 'apg' : hash.startsWith('#du-pass') ? 'du-pass' : 'home';
+  const hash = location.hash;
+  let view = 'home';
+  if (hash.startsWith('#apg')) view = 'apg';
+  if (hash.startsWith('#du-pass')) view = 'du-pass';
   document.documentElement.dataset.view = view;
   for (const link of document.querySelectorAll('[data-project-link]')) {
     if (link.dataset.projectLink === view) link.setAttribute('aria-current', 'page');
@@ -99,10 +103,10 @@ function showBeaconState(state, caption, phone) {
 
 attendanceForm.addEventListener('submit', (event) => {
   event.preventDefault();
-  const location = new FormData(attendanceForm).get('location');
-  const sample = attendanceSamples[location];
+  const selectedState = new FormData(attendanceForm).get('location');
+  const sample = attendanceSamples[selectedState];
   showResult(attendanceResult, sample);
-  showBeaconState(location, sample.caption, sample.phone);
+  showBeaconState(selectedState, sample.caption, sample.phone);
 });
 
 attendanceForm.addEventListener('change', () => {
@@ -112,4 +116,3 @@ attendanceForm.addEventListener('change', () => {
     detail: '선택한 위치에서 출석을 확인하세요.',
   });
 });
-
