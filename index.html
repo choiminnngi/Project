@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="CHOIMINGI의 포트폴리오. APG, DU PASS와 정보보안 Discord 커뮤니티 Vestia를 소개합니다.">
     <title>CHOIMINGI - Portfolio</title>
-    <link rel="stylesheet" href="./styles.css?v=12">
+    <link rel="stylesheet" href="./styles.css?v=13">
     <script>document.documentElement.dataset.view = location.hash.startsWith('#apg') ? 'apg' : location.hash.startsWith('#du-pass') ? 'du-pass' : location.hash.startsWith('#vestia') ? 'vestia' : 'home';</script>
     <script src="./demo.js?v=11" defer></script>
   </head>
@@ -14,11 +14,11 @@
     <header class="site-header">
       <div class="container header-inner">
         <a href="#main" class="wordmark"><span class="wordmark-icon" aria-hidden="true">M</span><span>최민기 <small>PORTFOLIO</small></span></a>
-        <nav aria-label="프로젝트">
+        <nav class="project-nav" aria-label="프로젝트">
           <a href="#apg" data-project-link="apg">APG</a>
           <a href="#du-pass" data-project-link="du-pass">DU PASS</a>
-          <a href="#vestia" data-project-link="vestia">Vestia</a>
         </nav>
+        <a class="community-nav" href="#vestia" data-project-link="vestia">팀 커뮤니티</a>
       </div>
     </header>
     <main id="main">
@@ -28,7 +28,7 @@
             <span class="eyebrow"><span class="eyebrow-line"></span> SECURITY PROJECT PORTFOLIO</span>
             <h1 id="hero-title">문제를 찾고,<br><em>동작하는 해법</em>을<br>만듭니다.</h1>
             <p>피싱 사이트 판별과 강의실 출석 확인. 두 프로젝트의 문제 정의부터 구현, 검증까지 소개합니다.</p>
-            <a class="text-link" href="#vestia">정보보안 커뮤니티 Vestia 보기 <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#vestia">팀 커뮤니티 보기 <span aria-hidden="true">↗</span></a>
           </div>
           <div class="hero-links" aria-label="프로젝트 선택">
             <a class="project-card apg-card" href="#apg">
@@ -47,7 +47,6 @@
       <!-- Vestia의 소개와 가입 안내를 수정할 때는 이 섹션을 변경합니다. -->
       <section class="community" id="vestia" aria-labelledby="vestia-title">
         <div class="container">
-          <div class="project-toolbar"><a href="#main">← 프로젝트 목록</a><span>COMMUNITY</span></div>
           <div class="community-layout">
             <div class="community-copy">
               <span class="eyebrow"><span class="eyebrow-line"></span> SECURITY / DISCORD COMMUNITY</span>

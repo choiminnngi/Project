@@ -13,7 +13,7 @@ APG와 DU PASS 프로젝트, 정보보안 Discord 커뮤니티 Vestia를 소개�
 | 색상, 글자 크기, 여백, 모바일 화면 | `styles.css`의 맨 위 `:root`와 아래쪽 `@media` 규칙 |
 | APG 예시 결과와 DU PASS 출석 결과 | `demo.js` 맨 위 `domainSamples`, `attendanceSamples` |
 
-GitHub에서 파일을 열고 연필 아이콘으로 수정한 뒤 커밋하면 Pages에 반영됩니다. `index.html`에서 CSS와 JS 파일 뒤의 `?v=12`는 브라우저 캐시를 갱신할 때 숫자를 올리는 용도입니다.
+GitHub에서 파일을 열고 연필 아이콘으로 수정한 뒤 커밋하면 Pages에 반영됩니다. `index.html`에서 CSS와 JS 파일 뒤의 `?v=13`은 브라우저 캐시를 갱신할 때 숫자를 올리는 용도입니다.
 
 ## 체험 데이터
 
