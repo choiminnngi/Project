@@ -6,7 +6,7 @@
     <meta name="description" content="CHOIMINGI의 포트폴리오. APG, DU PASS와 정보보안 Discord 커뮤니티 Vestia를 소개합니다.">
     <title>CHOIMINGI - Portfolio</title>
     <link rel="icon" type="image/png" href="./vestia-logo.png?v=15">
-    <link rel="stylesheet" href="./styles.css?v=21">
+    <link rel="stylesheet" href="./styles.css?v=22">
     <script>document.documentElement.dataset.view = location.hash.startsWith('#apg') ? 'apg' : location.hash.startsWith('#du-pass') ? 'du-pass' : location.hash.startsWith('#vestia') ? 'vestia' : 'home';</script>
     <script src="./demo.js?v=11" defer></script>
   </head>
@@ -120,18 +120,29 @@
               </div>
             </section>
           </div>
-          <section class="project-gallery" aria-labelledby="apg-gallery-title">
-            <div class="project-gallery-head">
-              <div><span class="eyebrow"><span class="eyebrow-line"></span> APG / INTERFACE</span><h3 id="apg-gallery-title">화면으로 보는 APG</h3></div>
-              <p>원본 확장 프로그램 UI 파일을 바탕으로 가상 주소와 예시 점수를 넣어 재현한 화면입니다.</p>
+          <!-- 이 섹션의 왼쪽은 본인 기여, 오른쪽은 프로젝트 화면입니다. -->
+          <section class="project-gallery project-story" aria-labelledby="apg-gallery-title">
+            <div class="story-copy">
+              <span class="eyebrow"><span class="eyebrow-line"></span> APG / CONTRIBUTION</span>
+              <h3 id="apg-gallery-title">피싱 주소를<br>확인하는 흐름을 만들었습니다.</h3>
+              <p class="story-intro">방문한 URL의 특징과 외부 위협 조회 결과를 함께 살펴보고, 의심 상황을 브라우저 안에서 알리는 Chrome 확장 프로그램입니다.</p>
+              <dl class="story-meta">
+                <div><dt>프로젝트</dt><dd>2025년 캡스톤디자인 · 3인 팀</dd></div>
+                <div><dt>역할</dt><dd>팀장 · 도메인 검사 로직, 확장 기능 구현</dd></div>
+                <div><dt>기술</dt><dd>JavaScript · Chrome Manifest V3 · Google Safe Browsing</dd></div>
+              </dl>
+              <div class="story-contributions"><h4>내가 기여한 부분</h4>
+                <div><strong>도메인 검사 로직</strong><p>URL 특징을 점수로 확인하고, 외부 위협 조회 결과가 경고 판단에 반영되도록 검사 흐름을 설계·구현했습니다.</p></div>
+                <div><strong>Chrome 확장 기능 통합</strong><p>방문 주소 감지부터 검사 결과 저장, 팝업과 경고 화면 표시까지 이어지는 동작을 팀원들과 연결하고 점검했습니다.</p></div>
+                <div><strong>오류 확인과 개선</strong><p>‘그래도 접속’ 이후 경고 반복, 점수 모듈 로딩 문제를 통합 과정에서 확인하고 해결 방향을 정리했습니다.</p></div>
+              </div>
+              <p class="story-outcome"><strong>결과</strong> 제1저자로 논문을 투고하고 2025년 대한임베디드공학회 추계학술대회에서 포스터를 발표했습니다.</p>
             </div>
-            <div class="project-gallery-grid apg-gallery-grid">
-              <figure class="gallery-card">
-              <div class="gallery-media apg-media"><img src="./assets/apg-popup-example.png" width="720" height="600" alt="APG 팝업에 가상 도메인과 위험 점수 75점, 주의 표시가 나타난 예시 화면" loading="lazy" decoding="async"></div>
-              <figcaption><span>01 / 주소 확인</span><strong>방문 중인 도메인과 점수</strong><p>팝업에서 현재 주소와 URL 특징 점수를 확인합니다. 이 화면의 주소와 점수는 예시입니다.</p></figcaption></figure>
-              <figure class="gallery-card">
-              <div class="gallery-media apg-media"><img src="./assets/apg-warning-example.png" width="900" height="530" alt="의심 사이트 경고와 그래도 접속, 차단 버튼을 보여 주는 APG 예시 화면" loading="lazy" decoding="async"></div>
-              <figcaption><span>02 / 경고 이후 선택</span><strong>위험을 알리고 다음 행동 제시</strong><p>의심 상황에서 경고를 보여주고 사용자가 접속 또는 차단을 선택하도록 구성했습니다.</p></figcaption></figure>
+            <div class="story-visuals"><p class="story-image-note">원본 UI 파일을 바탕으로 가상 주소와 예시 점수를 넣어 재현했습니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
+              <div class="project-gallery-grid apg-gallery-grid">
+                <figure class="gallery-card"><a class="gallery-media apg-media" href="./assets/apg-popup-example.png" target="_blank" rel="noopener" aria-label="APG 주소 확인 화면 크게 보기"><img src="./assets/apg-popup-example.png" width="720" height="600" alt="APG 팝업에 가상 도메인과 위험 점수 75점, 주의 표시가 나타난 예시 화면" loading="lazy" decoding="async"></a><figcaption><span>01 / 주소 확인</span><strong>방문 중인 도메인과 점수</strong><p>팝업에서 현재 주소와 URL 특징 점수를 확인합니다.</p></figcaption></figure>
+                <figure class="gallery-card"><a class="gallery-media apg-media" href="./assets/apg-warning-example.png" target="_blank" rel="noopener" aria-label="APG 경고 화면 크게 보기"><img src="./assets/apg-warning-example.png" width="900" height="530" alt="의심 사이트 경고와 그래도 접속, 차단 버튼을 보여 주는 APG 예시 화면" loading="lazy" decoding="async"></a><figcaption><span>02 / 경고 이후 선택</span><strong>위험을 알리고 다음 행동 제시</strong><p>의심 상황에서 접속 또는 차단을 선택하도록 구성했습니다.</p></figcaption></figure>
+              </div>
             </div>
           </section>
           <div class="case-study">
@@ -291,24 +302,30 @@
               </div>
             </section>
           </div>
-          <section class="project-gallery" aria-labelledby="du-gallery-title">
-            <div class="project-gallery-head">
-              <div><span class="eyebrow"><span class="eyebrow-line"></span> DU PASS / APP SCREENS</span><h3 id="du-gallery-title">화면으로 보는 DU PASS</h3></div>
-              <p>제공된 화면 설계 자료에서 가져온 이미지입니다. 이름과 과목은 원본의 예시 표기로 표시됩니다.</p>
+          <section class="project-gallery project-story" aria-labelledby="du-gallery-title">
+            <div class="story-copy">
+              <span class="eyebrow"><span class="eyebrow-line"></span> DU PASS / CONTRIBUTION</span>
+              <h3 id="du-gallery-title">강의실 신호로<br>출석을 확인하도록 설계했습니다.</h3>
+              <p class="story-intro">QR·웹 출석의 편의는 유지하면서 강의실 밖에서 출석을 등록하는 문제를 줄이기 위해 BLE 비콘을 활용한 앱을 제안했습니다.</p>
+              <dl class="story-meta">
+                <div><dt>프로젝트</dt><dd>팀 프로젝트 · Flutter 앱 프로토타입</dd></div>
+                <div><dt>역할</dt><dd>BLE 방식 제안 · 화면 설계 · 예외 흐름 검토</dd></div>
+                <div><dt>기술</dt><dd>Flutter · Dart · BLE · Adobe XD</dd></div>
+              </dl>
+              <div class="story-contributions"><h4>내가 기여한 부분</h4>
+                <div><strong>BLE 출석 방식 제안</strong><p>휴대폰이 강의실 비콘 신호를 감지하면 최초 출석을 확인하는 방식을 제안했습니다.</p></div>
+                <div><strong>앱 화면 설계</strong><p>Adobe XD로 출석 확인 화면과 상태 안내 화면을 설계하고 Flutter 앱 제작에 활용했습니다.</p></div>
+                <div><strong>출결 예외 흐름 검토</strong><p>블루투스 꺼짐, 반복 이탈과 복귀, 정당한 외출처럼 단순 출석 판정만으로 다루기 어려운 상황을 정리했습니다.</p></div>
+              </div>
+              <p class="story-outcome"><strong>결과</strong> 2024학년도 대구대학교 정보통신대전 학생작품 경진대회에서 최우수상을 받았습니다. 공개 체험은 최초 출석 흐름을 재현합니다.</p>
             </div>
-            <div class="project-gallery-grid du-gallery-grid">
-              <figure class="gallery-card">
-              <div class="gallery-media du-media"><img src="./assets/du-attendance-check.png" width="647" height="1400" alt="과목명과 출석 체크 버튼이 보이는 DU PASS 화면 설계 이미지" loading="lazy" decoding="async"></div>
-              <figcaption><span>01 / 출석 시작</span><strong>강의 출석 확인</strong><p>선택한 강의에서 출석 확인을 시작합니다.</p></figcaption></figure>
-              <figure class="gallery-card">
-              <div class="gallery-media du-media"><img src="./assets/du-bluetooth-off.png" width="647" height="1400" alt="블루투스가 꺼져 있을 때 안내 문구가 표시되는 DU PASS 화면 설계 이미지" loading="lazy" decoding="async"></div>
-              <figcaption><span>02 / 예외 안내</span><strong>블루투스 상태 확인</strong><p>신호를 받을 수 없으면 상태를 알리고 다시 시도하도록 안내합니다.</p></figcaption></figure>
-              <figure class="gallery-card">
-              <div class="gallery-media du-media"><img src="./assets/du-attendance-done.png" width="647" height="1400" alt="출석 완료 버튼이 보이는 DU PASS 화면 설계 이미지" loading="lazy" decoding="async"></div>
-              <figcaption><span>03 / 결과 표시</span><strong>최초 출석 확인</strong><p>비콘 감지 조건을 충족하면 출석 결과를 화면에 표시합니다.</p></figcaption></figure>
-              <figure class="gallery-card">
-              <div class="gallery-media du-media"><img src="./assets/du-attendance-history.png" width="647" height="1400" alt="예시 출결 기록 목록이 보이는 DU PASS 화면 설계 이미지" loading="lazy" decoding="async"></div>
-              <figcaption><span>04 / 기록 확인</span><strong>출결 내역 조회</strong><p>샘플 기록을 조회하고 출결 상태를 확인하는 화면입니다.</p></figcaption></figure>
+            <div class="story-visuals"><p class="story-image-note">프로젝트 화면 설계 자료에서 가져왔습니다. 이름과 과목은 예시 표기이며, 이미지를 누르면 크게 볼 수 있습니다.</p>
+              <div class="project-gallery-grid du-gallery-grid">
+                <figure class="gallery-card"><a class="gallery-media du-media" href="./assets/du-attendance-check.png" target="_blank" rel="noopener" aria-label="DU PASS 출석 시작 화면 크게 보기"><img src="./assets/du-attendance-check.png" width="647" height="1400" alt="과목명과 출석 체크 버튼이 보이는 DU PASS 화면 설계 이미지" loading="lazy" decoding="async"></a><figcaption><span>01 / 출석 시작</span><strong>강의 출석 확인</strong><p>선택한 강의에서 출석 확인을 시작합니다.</p></figcaption></figure>
+                <figure class="gallery-card"><a class="gallery-media du-media" href="./assets/du-bluetooth-off.png" target="_blank" rel="noopener" aria-label="DU PASS 블루투스 안내 화면 크게 보기"><img src="./assets/du-bluetooth-off.png" width="647" height="1400" alt="블루투스가 꺼져 있을 때 안내 문구가 표시되는 DU PASS 화면 설계 이미지" loading="lazy" decoding="async"></a><figcaption><span>02 / 예외 안내</span><strong>블루투스 상태 확인</strong><p>신호를 받을 수 없으면 다시 시도하도록 안내합니다.</p></figcaption></figure>
+                <figure class="gallery-card"><a class="gallery-media du-media" href="./assets/du-attendance-done.png" target="_blank" rel="noopener" aria-label="DU PASS 출석 완료 화면 크게 보기"><img src="./assets/du-attendance-done.png" width="647" height="1400" alt="출석 완료 버튼이 보이는 DU PASS 화면 설계 이미지" loading="lazy" decoding="async"></a><figcaption><span>03 / 결과 표시</span><strong>최초 출석 확인</strong><p>비콘 감지 조건을 충족하면 결과를 표시합니다.</p></figcaption></figure>
+                <figure class="gallery-card"><a class="gallery-media du-media" href="./assets/du-attendance-history.png" target="_blank" rel="noopener" aria-label="DU PASS 출결 내역 화면 크게 보기"><img src="./assets/du-attendance-history.png" width="647" height="1400" alt="예시 출결 기록 목록이 보이는 DU PASS 화면 설계 이미지" loading="lazy" decoding="async"></a><figcaption><span>04 / 기록 확인</span><strong>출결 내역 조회</strong><p>샘플 기록으로 출결 상태를 확인합니다.</p></figcaption></figure>
+              </div>
             </div>
           </section>
           <div class="case-study">
