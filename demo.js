@@ -2,13 +2,18 @@
 // 실제 주소 조회나 실제 비콘 연결은 하지 않습니다.
 const domainSamples = {
   standard: {
-    title: 'APG 점수 100 / 100',
+    title: 'URL 신뢰도 100 / 100',
     detail: '이 예시에서는 감점 항목이 확인되지 않았습니다.',
     tone: 'success',
   },
   review: {
-    title: 'APG 점수 75 / 100',
+    title: 'URL 신뢰도 75 / 100 · 경고 조건',
     detail: 'HTTPS를 사용하지 않고, 도메인에 로그인 관련 단어(login)가 포함되어 감점됐습니다.',
+    tone: 'review',
+  },
+  lookalike: {
+    title: 'URL 신뢰도 90 / 100 · 로컬 경고 없음',
+    detail: '원본 코드의 공식 도메인 목록에 이 브랜드가 없어 철자 추가를 감점하지 못합니다. www를 짧은 호스트명으로 처리해 10점만 감점합니다. 실제 피싱 여부는 판정하지 않았습니다.',
     tone: 'review',
   },
 };
