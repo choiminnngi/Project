@@ -6,7 +6,7 @@
     <meta name="description" content="CHOIMINGI의 포트폴리오. APG, DU PASS와 정보보안 Discord 커뮤니티 Vestia를 소개합니다.">
     <title>CHOIMINGI - Portfolio</title>
     <link rel="icon" type="image/png" href="./vestia-logo.png?v=15">
-    <link rel="stylesheet" href="./styles.css?v=18">
+    <link rel="stylesheet" href="./styles.css?v=19">
     <script>document.documentElement.dataset.view = location.hash.startsWith('#apg') ? 'apg' : location.hash.startsWith('#du-pass') ? 'du-pass' : location.hash.startsWith('#vestia') ? 'vestia' : 'home';</script>
     <script src="./demo.js?v=11" defer></script>
   </head>
@@ -120,6 +120,20 @@
               </div>
             </section>
           </div>
+          <section class="project-gallery" aria-labelledby="apg-gallery-title">
+            <div class="project-gallery-head">
+              <div><span class="eyebrow"><span class="eyebrow-line"></span> APG / INTERFACE</span><h3 id="apg-gallery-title">화면으로 보는 APG</h3></div>
+              <p>원본 확장 프로그램 UI 파일을 바탕으로 가상 주소와 예시 점수를 넣어 재현한 화면입니다.</p>
+            </div>
+            <div class="project-gallery-grid apg-gallery-grid">
+              <figure class="gallery-card">
+              <div class="gallery-media apg-media"><img src="./assets/apg-popup-example.png" width="720" height="600" alt="APG 팝업에 가상 도메인과 위험 점수 75점, 주의 표시가 나타난 예시 화면" loading="lazy" decoding="async"></div>
+              <figcaption><span>01 / 주소 확인</span><strong>방문 중인 도메인과 점수</strong><p>팝업에서 현재 주소와 URL 특징 점수를 확인합니다. 이 화면의 주소와 점수는 예시입니다.</p></figcaption></figure>
+              <figure class="gallery-card">
+              <div class="gallery-media apg-media"><img src="./assets/apg-warning-example.png" width="900" height="530" alt="의심 사이트 경고와 그래도 접속, 차단 버튼을 보여 주는 APG 예시 화면" loading="lazy" decoding="async"></div>
+              <figcaption><span>02 / 경고 이후 선택</span><strong>위험을 알리고 다음 행동 제시</strong><p>의심 상황에서 경고를 보여주고 사용자가 접속 또는 차단을 선택하도록 구성했습니다.</p></figcaption></figure>
+            </div>
+          </section>
           <div class="case-study">
             <div class="case-study-head">
               <div><span>PROJECT DEEP DIVE</span><h3>설계부터 검증까지.</h3></div>
@@ -277,6 +291,26 @@
               </div>
             </section>
           </div>
+          <section class="project-gallery" aria-labelledby="du-gallery-title">
+            <div class="project-gallery-head">
+              <div><span class="eyebrow"><span class="eyebrow-line"></span> DU PASS / APP SCREENS</span><h3 id="du-gallery-title">화면으로 보는 DU PASS</h3></div>
+              <p>제공된 화면 설계 자료에서 가져온 이미지입니다. 이름과 과목은 원본의 예시 표기로 표시됩니다.</p>
+            </div>
+            <div class="project-gallery-grid du-gallery-grid">
+              <figure class="gallery-card">
+              <div class="gallery-media du-media"><img src="./assets/du-attendance-check.png" width="647" height="1400" alt="과목명과 출석 체크 버튼이 보이는 DU PASS 화면 설계 이미지" loading="lazy" decoding="async"></div>
+              <figcaption><span>01 / 출석 시작</span><strong>강의 출석 확인</strong><p>선택한 강의에서 출석 확인을 시작합니다.</p></figcaption></figure>
+              <figure class="gallery-card">
+              <div class="gallery-media du-media"><img src="./assets/du-bluetooth-off.png" width="647" height="1400" alt="블루투스가 꺼져 있을 때 안내 문구가 표시되는 DU PASS 화면 설계 이미지" loading="lazy" decoding="async"></div>
+              <figcaption><span>02 / 예외 안내</span><strong>블루투스 상태 확인</strong><p>신호를 받을 수 없으면 상태를 알리고 다시 시도하도록 안내합니다.</p></figcaption></figure>
+              <figure class="gallery-card">
+              <div class="gallery-media du-media"><img src="./assets/du-attendance-done.png" width="647" height="1400" alt="출석 완료 버튼이 보이는 DU PASS 화면 설계 이미지" loading="lazy" decoding="async"></div>
+              <figcaption><span>03 / 결과 표시</span><strong>최초 출석 확인</strong><p>비콘 감지 조건을 충족하면 출석 결과를 화면에 표시합니다.</p></figcaption></figure>
+              <figure class="gallery-card">
+              <div class="gallery-media du-media"><img src="./assets/du-attendance-history.png" width="647" height="1400" alt="예시 출결 기록 목록이 보이는 DU PASS 화면 설계 이미지" loading="lazy" decoding="async"></div>
+              <figcaption><span>04 / 기록 확인</span><strong>출결 내역 조회</strong><p>샘플 기록을 조회하고 출결 상태를 확인하는 화면입니다.</p></figcaption></figure>
+            </div>
+          </section>
           <div class="case-study">
             <div class="case-study-head">
               <div><span>PROJECT DEEP DIVE</span><h3>설계부터 검증까지.</h3></div>
